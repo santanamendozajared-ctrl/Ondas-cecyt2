@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movimiento Ondulatorio | CECyT 2 IPN</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+:root {
+  --guinda:#6B0F1A; --guinda-mid:#8B1A2A; --guinda-light:#A82030;
+  --gold:#C8A84B; --gold-light:#E2C46E;
+  --dark:#0A0A0C; --dark2:#111116; --dark3:#1A1A22; --dark4:#22222C;
+  --text:#E8E4DC; --text-dim:#9A9488; --white:#FFFFFF;
+  --sidebar-w:270px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── SIDEBAR ── */
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--dark2);border-right:1px solid #2A2A35;z-index:100;display:flex;flex-direction:column;transition:transform .3s;}
+.sidebar-logo{padding:18px 16px;border-bottom:1px solid #2A2A35;text-align:center;}
+.ipn-badge{background:var(--guinda);color:var(--gold);font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:3px;display:inline-block;margin-bottom:5px;}
+.sidebar-logo p{font-size:9.5px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0;}
+.nav-section{font-size:8.5px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;padding:10px 18px 3px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 18px;cursor:pointer;color:var(--text-dim);font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.4px;transition:all .2s;border-left:3px solid transparent;text-transform:uppercase;}
+.nav-item:hover{color:var(--text);background:#1E1E28;}
+.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:#1E1E28;}
+.nav-item i{width:15px;font-size:11px;}
+
+/* progress */
+.mod-prog{margin:4px 18px 10px;} 
+.prog-label{display:flex;justify-content:space-between;font-size:8.5px;color:var(--text-dim);margin-bottom:3px;letter-spacing:1px;}
+.prog-bar{height:3px;background:#2A2A35;border-radius:2px;}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--guinda),var(--gold));transition:width .5s;}
+
+/* ── MAIN ── */
+#main{margin-left:var(--sidebar-w);min-height:100vh;}
+#greeting-bar{display:none;background:var(--dark2);border-bottom:1px solid #2A2A35;padding:9px 48px;font-size:12px;color:var(--text-dim);letter-spacing:.5px;}
+#greeting-bar span{color:var(--gold);font-weight:700;font-family:'Rajdhani',sans-serif;font-size:14px;}
+
+/* ── PAGES ── */
+.page{display:none;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ── */
+#page-home{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(ellipse at 25% 50%,rgba(107,15,26,.45) 0%,transparent 55%),
+             radial-gradient(ellipse at 75% 20%,rgba(200,168,75,.07) 0%,transparent 50%),var(--dark);}
+.reg-card{width:100%;max-width:500px;background:var(--dark2);border:1px solid #2A2A35;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.reg-top{background:linear-gradient(135deg,var(--guinda) 0%,#3A0810 100%);padding:34px;text-align:center;position:relative;}
+.reg-top::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(200,168,75,.04) 20px,rgba(200,168,75,.04) 21px);}
+.reg-badge2{font-family:'Orbitron',sans-serif;font-size:9.5px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:inline-block;border:1px solid var(--gold);padding:4px 14px;border-radius:20px;margin-bottom:14px;}
+.reg-top h1{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:var(--white);margin-bottom:5px;}
+.reg-top h1 span{color:var(--gold);}
+.reg-top p{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px;}
+.reg-body{padding:32px;}
+.reg-body label{display:block;font-family:'Rajdhani',sans-serif;font-size:10.5px;font-weight:700;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+.reg-body input{width:100%;padding:11px 14px;background:var(--dark3);border:1px solid #2A2A35;border-radius:4px;color:var(--text);font-size:14px;font-family:'Lato',sans-serif;outline:none;transition:border .2s;margin-bottom:18px;}
+.reg-body input:focus{border-color:var(--guinda-mid);}
+.field-err{display:none;font-size:11px;color:#F66;margin:-12px 0 12px;padding:4px 8px;border-left:2px solid #C22;}
+.field-err.show{display:block;}
+.input-err{border-color:#C22 !important;}
+.btn-start{width:100%;background:linear-gradient(135deg,var(--guinda),var(--guinda-light));color:var(--gold);border:1px solid var(--gold);padding:13px;border-radius:4px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;transition:all .3s;}
+.btn-start:hover{box-shadow:0 0 28px rgba(200,168,75,.2);background:var(--guinda-light);}
+
+/* ── HERO ── */
+.mod-hero{background:linear-gradient(135deg,var(--guinda) 0%,#1A0508 60%,var(--dark2) 100%);padding:46px 48px 38px;position:relative;overflow:hidden;border-bottom:2px solid var(--gold);}
+.mod-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,168,75,.03) 40px,rgba(200,168,75,.03) 41px);}
+.mod-hero .tag{font-family:'Orbitron',sans-serif;font-size:8.5px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:9px;display:block;}
+.mod-hero h1{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:7px;}
+.mod-hero h1 span{color:var(--gold);}
+.mod-hero p{color:rgba(232,228,220,.65);font-size:13.5px;max-width:620px;line-height:1.75;}
+.icon-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.icon-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(200,168,75,.2);padding:5px 11px;border-radius:20px;font-size:10.5px;color:var(--text-dim);}
+.icon-chip i{color:var(--gold);font-size:10px;}
+
+/* ── TABS ── */
+.content-sec{padding:36px 48px;border-bottom:1px solid #1E1E28;}
+.tab-bar{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid #2A2A35;flex-wrap:wrap;}
+.tab-btn{padding:10px 18px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);border-bottom:2px solid transparent;transition:all .2s;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-content{display:none;}
+.tab-content.active{display:block;animation:fadeIn .3s;}
+
+/* ── SECTION TITLES ── */
+.sec-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+
+/* ── THEORY ── */
+.theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+.t-card{background:var(--dark3);border:1px solid #2A2A35;border-radius:6px;padding:18px;position:relative;}
+.t-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--guinda),var(--gold));}
+.t-card h3{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--gold);margin-bottom:9px;text-transform:uppercase;letter-spacing:1px;}
+.t-card p,.t-card li{font-size:13px;line-height:1.85;color:var(--text-dim);}
+.t-card ul{padding-left:15px;}
+.t-card li strong,.t-card p strong{color:var(--text);}
+.t-full{background:var(--dark3);border:1px solid #2A2A35;border-radius:6px;padding:22px;margin-bottom:18px;position:relative;}
+.t-full::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--guinda),var(--gold));}
+.t-full h3{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--gold-light);margin-bottom:10px;text-transform:uppercase;}
+.t-full p{font-size:13px;line-height:1.85;color:var(--text-dim);margin-bottom:9px;}
+.t-full p strong{color:var(--text);}
+.formula-box{background:#0D0D15;border:1px solid var(--guinda-mid);border-radius:4px;padding:12px 18px;margin:11px 0;text-align:center;font-size:14px;overflow-x:auto;}
+
+/* ── VIDEOS ── */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.v-card{display:flex;align-items:flex-start;gap:16px;background:var(--dark3);border:1px solid #2A2A35;border-radius:8px;padding:20px;text-decoration:none;transition:all .25s;position:relative;overflow:hidden;}
+.v-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--guinda),var(--gold));}
+.v-card:hover{border-color:var(--guinda-mid);background:#1E1E28;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.v-card-icon{font-size:32px;color:var(--guinda-light);flex-shrink:0;transition:color .2s;}
+.v-card:hover .v-card-icon{color:var(--gold);}
+.v-card-body{flex:1;}
+.v-card-num{font-family:'Orbitron',sans-serif;font-size:9px;color:var(--text-dim);letter-spacing:2px;margin-bottom:5px;}
+.v-card-title{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;line-height:1.3;}
+.v-card-desc{font-size:12px;color:var(--text-dim);line-height:1.7;margin-bottom:10px;}
+.v-card-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;border:1px solid var(--guinda-mid);padding:4px 10px;border-radius:3px;}
+
+/* ── PROBLEMS ── */
+.prob-card{background:var(--dark3);border:1px solid #2A2A35;border-radius:6px;overflow:hidden;margin-bottom:14px;}
+.prob-hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--dark4);border-bottom:1px solid #2A2A35;}
+.prob-num{font-family:'Orbitron',sans-serif;font-size:10.5px;color:var(--gold);letter-spacing:2px;}
+.badge{font-size:9.5px;letter-spacing:1px;padding:3px 10px;border-radius:12px;font-family:'Rajdhani',sans-serif;font-weight:700;text-transform:uppercase;}
+.b-solved{background:rgba(107,15,26,.5);color:var(--gold);border:1px solid var(--guinda-mid);}
+.b-prop{background:rgba(30,30,40,.8);color:var(--text-dim);border:1px solid #3A3A45;}
+.prob-body{padding:18px;}
+.prob-stmt{font-size:13px;line-height:1.9;margin-bottom:14px;color:var(--text);}
+.sol-table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;}
+.sol-table th{background:var(--guinda);color:var(--gold);font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:1px;padding:7px 12px;text-transform:uppercase;text-align:left;}
+.sol-table td{padding:6px 12px;border-bottom:1px solid #2A2A35;color:var(--text-dim);vertical-align:top;}
+.sol-table tr:last-child td{border-bottom:none;}
+.dv{color:var(--text);font-weight:700;}
+.res-box{background:#0D0D15;border:1px solid var(--guinda-mid);border-radius:4px;padding:11px 14px;margin-top:9px;}
+.res-lbl{font-size:9px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-family:'Rajdhani',sans-serif;}
+.res-val{font-size:17px;color:var(--gold);font-family:'Rajdhani',sans-serif;font-weight:700;}
+.btn-rev{background:var(--guinda);color:var(--gold);border:1px solid var(--guinda-mid);padding:7px 18px;border-radius:4px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .2s;margin-top:8px;}
+.btn-rev:hover{background:var(--guinda-light);border-color:var(--gold);}
+.sol-content{display:none;margin-top:14px;}
+.sol-content.vis{display:block;animation:fadeIn .3s;}
+
+/* proposed section */
+.prop-sec{background:#0D0D15;border:2px solid var(--guinda-mid);border-radius:6px;padding:22px;margin-top:8px;}
+.prop-sec h3{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--guinda-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--guinda-mid);}
+.prop-item{padding:13px 0;border-bottom:1px solid #1E1E28;}
+.prop-item:last-child{border-bottom:none;}
+.prop-num{font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--gold);letter-spacing:2px;margin-bottom:5px;}
+.prop-txt{font-size:13px;line-height:1.9;color:var(--text-dim);}
+.prop-ans{display:none;}
+.prop-ans.vis{display:block;margin-top:9px;padding:7px 12px;background:rgba(107,15,26,.2);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;font-size:13px;color:var(--gold);font-family:'Rajdhani',sans-serif;font-weight:700;}
+.btn-ans{background:transparent;color:var(--text-dim);border:1px solid #3A3A45;padding:4px 12px;border-radius:3px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;transition:all .2s;margin-top:7px;}
+.btn-ans:hover{color:var(--gold);border-color:var(--gold);}
+
+/* ── QUIZ ── */
+.quiz-wrap{padding:36px 48px;}
+.quiz-top{margin-bottom:24px;}
+.quiz-ttl{font-family:'Orbitron',sans-serif;font-size:15px;color:var(--gold);margin-bottom:5px;letter-spacing:2px;}
+.quiz-sub{font-size:12px;color:var(--text-dim);}
+.q-block{background:var(--dark3);border:1px solid #2A2A35;border-radius:6px;padding:14px 16px;margin-bottom:12px;}
+.q-txt{font-size:13px;margin-bottom:10px;line-height:1.8;color:var(--text);font-weight:600;}
+.q-n{color:var(--gold);margin-right:5px;font-family:'Orbitron',sans-serif;font-size:10px;}
+.q-opt{display:flex;align-items:center;gap:9px;padding:7px 10px;margin:3px 0;border:1px solid #2A2A35;border-radius:4px;cursor:pointer;transition:all .2s;font-size:12.5px;color:var(--text-dim);}
+.q-opt:hover{border-color:var(--guinda-mid);color:var(--text);}
+.q-opt input{accent-color:var(--gold);}
+.q-opt.correct{border-color:#2A6;color:#4C4;background:rgba(0,100,50,.1);}
+.q-opt.wrong{border-color:#C22;color:#F66;background:rgba(100,0,0,.1);}
+.q-fb{margin-top:7px;padding:6px 10px;border-radius:4px;font-size:11.5px;display:none;}
+.q-fb.correct{background:rgba(0,100,50,.15);color:#4C4;border:1px solid #2A6;display:block;}
+.q-fb.wrong{background:rgba(100,0,0,.15);color:#F66;border:1px solid #C22;display:block;}
+.btn-quiz{background:linear-gradient(135deg,var(--guinda),var(--guinda-mid));color:var(--gold);border:1px solid var(--gold);padding:12px 28px;border-radius:4px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all .3s;margin-top:14px;}
+.btn-quiz:hover{background:var(--guinda-light);box-shadow:0 0 18px rgba(200,168,75,.2);}
+.score-display{text-align:center;padding:36px;background:var(--dark4);border-radius:6px;margin-top:18px;display:none;}
+.score-num{font-family:'Orbitron',sans-serif;font-size:72px;font-weight:900;background:linear-gradient(135deg,var(--guinda-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0;}
+.score-lbl{font-size:13px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;}
+.score-name{font-family:'Rajdhani',sans-serif;font-size:18px;color:var(--gold);margin-bottom:5px;}
+.score-detail{font-size:13px;color:var(--text-dim);margin-top:6px;}
+
+/* quiz progress bar */
+.quiz-prog-wrap{background:var(--dark4);border-radius:4px;padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+.quiz-prog-bar{flex:1;height:6px;background:#2A2A35;border-radius:3px;}
+.quiz-prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--guinda),var(--gold));transition:width .4s;}
+.quiz-prog-lbl{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--gold);white-space:nowrap;}
+
+/* ── RESPONSIVE ── */
+#menu-toggle{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--guinda);border:none;color:var(--gold);width:36px;height:36px;border-radius:4px;cursor:pointer;font-size:15px;}
+@media(max-width:820px){
+  #sidebar{transform:translateX(-100%);}#sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  .mod-hero{padding:50px 18px 28px;}.mod-hero h1{font-size:22px;}
+  .content-sec{padding:22px 18px;}.quiz-wrap{padding:22px 18px;}
+  .theory-grid,.video-grid{grid-template-columns:1fr;}
+  .v-card{flex-direction:column;}
+  #menu-toggle{display:flex;align-items:center;justify-content:center;}
+  #greeting-bar{padding:9px 18px;}
+}
+.hi{color:var(--gold);font-weight:700;}
+.ac{color:var(--guinda-light);font-weight:700;}
+</style>
+</head>
+<body>
+<button id="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="ipn-badge">IPN</div>
+    <p>CECyT 2 — Miguel Bernard</p>
+    <p style="margin-top:3px;font-size:8.5px;color:#555">Física General · Unidad 2</p>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Inicio</div>
+    <div class="nav-item active" id="nav-home" onclick="showPage('home',this)"><i class="fas fa-home"></i>Portada</div>
+
+    <div class="nav-section">2.1 Movimiento Ondulatorio</div>
+    <div class="nav-item" id="nav-teoria" onclick="showPage('main',this);switchTab('teoria')"><i class="fas fa-book-open"></i>Teoría</div>
+    <div class="nav-item" id="nav-videos" onclick="showPage('main',this);switchTab('videos')"><i class="fab fa-youtube"></i>Videos</div>
+    <div class="nav-item" id="nav-problemas" onclick="showPage('main',this);switchTab('problemas')"><i class="fas fa-calculator"></i>Problemas Reto</div>
+    <div class="nav-item" id="nav-quiz" onclick="showPage('main',this);switchTab('quiz')"><i class="fas fa-clipboard-check"></i>Cuestionario (50)</div>
+
+    <div class="nav-section">Mi progreso</div>
+    <div class="mod-prog">
+      <div class="prog-label"><span>COMPLETADO</span><span id="pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+<div id="greeting-bar">¡Bienvenido/a, <span id="greet-name">—</span>! Navega por los módulos del menú lateral.</div>
+
+<!-- ══════════════════════ HOME ══════════════════════ -->
+<div class="page active" id="page-home">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div class="reg-card">
+      <div class="reg-top">
+        <div class="reg-badge2">Física General · Unidad 2</div>
+        <h1>Movimiento <span>Ondulatorio</span></h1>
+        <p>CECyT 2 Miguel Bernard — IPN</p>
+      </div>
+      <div class="reg-body">
+        <label><i class="fas fa-user" style="color:var(--guinda-light);margin-right:5px"></i>Nombre completo <span style="color:var(--guinda-light)">*</span></label>
+        <input type="text" id="iname" placeholder="Escribe tu nombre completo...">
+        <div class="field-err" id="err-name">⚠ Campo obligatorio</div>
+
+        <label><i class="fas fa-id-card" style="color:var(--guinda-light);margin-right:5px"></i>Número de boleta <span style="color:var(--guinda-light)">*</span></label>
+        <input type="text" id="iboleta" placeholder="Ej. 2024123456" maxlength="15">
+        <div class="field-err" id="err-boleta">⚠ Campo obligatorio</div>
+
+        <label><i class="fas fa-users" style="color:var(--guinda-light);margin-right:5px"></i>Grupo <span style="color:var(--guinda-light)">*</span></label>
+        <input type="text" id="igroup" placeholder="Ej. 3CV1">
+        <div class="field-err" id="err-group">⚠ Campo obligatorio</div>
+
+        <button class="btn-start" onclick="startApp()"><i class="fas fa-play" style="margin-right:7px"></i>Iniciar presentación</button>
+        <p style="margin-top:14px;font-size:10.5px;color:#555;text-align:center">( <span style="color:var(--guinda-light)">*</span> ) Todos los campos son obligatorios</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ MAIN PAGE ══════════════════════ -->
+<div class="page" id="page-main">
+  <div class="mod-hero">
+    <span class="tag">Unidad 2.1 — Física General · CECyT 2 IPN</span>
+    <h1>Movimiento <span>Ondulatorio</span></h1>
+    <p>Estudio del movimiento ondulatorio, su relación con el M.A.S., tipos de onda y los fenómenos que se producen durante su propagación.</p>
+    <div class="icon-row">
+      <div class="icon-chip"><i class="fas fa-wave-square"></i>M.A.S. y Ondas</div>
+      <div class="icon-chip"><i class="fas fa-sync-alt"></i>Reflexión</div>
+      <div class="icon-chip"><i class="fas fa-expand-arrows-alt"></i>Difracción</div>
+      <div class="icon-chip"><i class="fas fa-adjust"></i>Refracción</div>
+      <div class="icon-chip"><i class="fas fa-project-diagram"></i>Interferencia</div>
+      <div class="icon-chip"><i class="fas fa-filter"></i>Polarización</div>
+    </div>
+  </div>
+
+  <div class="content-sec">
+    <div class="tab-bar">
+      <div class="tab-btn active" id="tbtn-teoria" onclick="switchTab('teoria',this)">Teoría</div>
+      <div class="tab-btn" id="tbtn-videos" onclick="switchTab('videos',this)">Videos</div>
+      <div class="tab-btn" id="tbtn-problemas" onclick="switchTab('problemas',this)">Problemas Reto</div>
+      <div class="tab-btn" id="tbtn-quiz" onclick="switchTab('quiz',this)">Cuestionario (50)</div>
+    </div>
+
+    <!-- ═══ TEORÍA ═══ -->
+    <div class="tab-content active" id="tab-teoria">
+
+      <div class="sec-title"><i class="fas fa-infinity"></i>Relación con el M.A.S.</div>
+      <div class="t-full">
+        <h3>¿Por qué las ondas y el M.A.S. están relacionados?</h3>
+        <p>El <strong>Movimiento Armónico Simple (M.A.S.)</strong> es el movimiento oscilatorio de una partícula alrededor de su posición de equilibrio siguiendo una función sinusoidal. Cuando muchas partículas conectadas realizan M.A.S. de forma sucesiva y desfasada, se produce el <strong class="hi">movimiento ondulatorio</strong>.</p>
+        <p>En otras palabras, una onda es la propagación colectiva de M.A.S. a través de un medio. Cada partícula del medio oscila con la misma frecuencia y amplitud que la fuente, pero con un <strong>desfase</strong> que aumenta con la distancia.</p>
+        <div class="formula-box">\[ y(x,t) = A\sin(kx - \omega t) \qquad k = \frac{2\pi}{\lambda} \qquad \omega = 2\pi f \]</div>
+        <p>Donde <span class="hi">A</span> = amplitud, <span class="hi">k</span> = número de onda, <span class="hi">ω</span> = frecuencia angular, <span class="hi">λ</span> = longitud de onda.</p>
+      </div>
+
+      <div class="sec-title"><i class="fas fa-book"></i>Definición y Clasificación</div>
+      <div class="t-full">
+        <h3>Definición de Movimiento Ondulatorio</h3>
+        <p>Es la propagación de una <strong>perturbación</strong> a través de un medio (o el vacío) que transfiere <strong>energía</strong> sin transportar materia neta. Las relaciones fundamentales son:</p>
+        <div class="formula-box">\[ v = \lambda \cdot f \qquad T = \frac{1}{f} \qquad \lambda = \frac{v}{f} \qquad v = \frac{\lambda}{T} \]</div>
+        <p><span class="hi">v</span> = rapidez (m/s) · <span class="hi">λ</span> = longitud de onda (m) · <span class="hi">f</span> = frecuencia (Hz) · <span class="hi">T</span> = período (s)</p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="t-card">
+          <h3>↕ Ondas Transversales</h3>
+          <p>La perturbación es <strong>perpendicular</strong> a la dirección de propagación. Ejemplos: ondas en una cuerda tensa, ondas electromagnéticas (luz, radio).</p>
+          <div class="formula-box" style="font-size:12px;margin-top:8px">↕ vibración &nbsp;→→ propagación</div>
+        </div>
+        <div class="t-card">
+          <h3>↔ Ondas Longitudinales</h3>
+          <p>La perturbación es <strong>paralela</strong> a la dirección de propagación. Producen compresiones y rarefacciones. Ejemplo: sonido en el aire.</p>
+          <div class="formula-box" style="font-size:12px;margin-top:8px">↔ vibración &nbsp;→→ propagación</div>
+        </div>
+        <div class="t-card">
+          <h3>⚙ Ondas Mecánicas</h3>
+          <p>Requieren un <strong>medio material</strong> (sólido, líquido o gas) para propagarse. No viajan en el vacío. Ejemplos: sonido, ondas sísmicas, olas del mar.</p>
+        </div>
+        <div class="t-card">
+          <h3>⚡ Ondas Electromagnéticas</h3>
+          <p>No requieren medio; viajan en el vacío a <span class="hi">c = 3×10⁸ m/s</span>. Son siempre transversales. Ejemplos: luz, radio, microondas, rayos X.</p>
+        </div>
+      </div>
+
+      <div class="sec-title" style="margin-top:28px"><i class="fas fa-project-diagram"></i>Fenómenos de Propagación</div>
+
+      <div class="t-full">
+        <h3>🔁 Reflexión</h3>
+        <p>Una onda <strong>regresa</strong> al incidir sobre una superficie que no puede atravesar. La <strong>Ley de Reflexión</strong> establece que el ángulo de incidencia (θᵢ) es igual al ángulo de reflexión (θᵣ), medidos respecto a la normal:</p>
+        <div class="formula-box">\[ \theta_i = \theta_r \]</div>
+        <p>Aplicaciones: espejos, sonar, radar, ecos acústicos.</p>
+      </div>
+
+      <div class="t-full">
+        <h3>〰 Difracción</h3>
+        <p>Fenómeno por el cual una onda <strong>se dobla</strong> al pasar por una abertura o bordear un obstáculo. Es más pronunciada cuando la longitud de onda (λ) es comparable o mayor que el tamaño del obstáculo o abertura.</p>
+        <div class="formula-box">\[ \text{Primera anulación}: \sin\theta = \frac{\lambda}{a} \quad (a = \text{ancho de la rendija}) \]</div>
+        <p>Aplicaciones: difracción de rayos X en cristales, señales de radio que rodean montañas.</p>
+      </div>
+
+      <div class="t-full">
+        <h3>↗ Refracción</h3>
+        <p>Cambio de <strong>dirección y velocidad</strong> de una onda al pasar de un medio a otro con diferente índice de refracción. Descrita por la <strong>Ley de Snell</strong>:</p>
+        <div class="formula-box">\[ n_1 \sin\theta_1 = n_2 \sin\theta_2 \qquad n = \frac{c}{v} \]</div>
+        <p>Si n₂ &gt; n₁ la onda se acerca a la normal; si n₂ &lt; n₁ se aleja. Aplicaciones: lentes ópticas, prismas, fibra óptica.</p>
+      </div>
+
+      <div class="t-full">
+        <h3>〽 Interferencia</h3>
+        <p>Superposición de dos o más ondas coherentes. Puede ser:</p>
+        <p>• <strong class="hi">Constructiva:</strong> las crestas coinciden → amplitud máxima (Δ = nλ, n entero).</p>
+        <p>• <strong class="ac">Destructiva:</strong> cresta con valle → amplitud mínima o cero (Δ = (n+½)λ).</p>
+        <div class="formula-box">\[ y_{total} = y_1 + y_2 \quad \text{(Principio de superposición)} \]</div>
+        <p>Aplicaciones: experimento de doble rendija de Young, películas delgadas (colores en burbujas de jabón), auriculares con cancelación de ruido.</p>
+      </div>
+
+      <div class="t-full">
+        <h3>🔽 Polarización</h3>
+        <p>Fenómeno <strong>exclusivo de ondas transversales</strong>. Consiste en restringir la vibración a un único plano. Solo puede ocurrir en ondas donde la perturbación es perpendicular a la propagación (luz, microondas, ondas en cuerdas).</p>
+        <div class="formula-box">\[ I = I_0 \cos^2\theta \quad \text{(Ley de Malus)} \]</div>
+        <p>Donde θ es el ángulo entre el eje del polarizador y el plano de polarización. Si θ = 90°, I = 0 (extinción total).</p>
+        <p>Aplicaciones: filtros fotográficos, lentes polarizadas para sol, pantallas LCD, microscopía de luz polarizada.</p>
+      </div>
+
+    </div><!-- /tab-teoria -->
+
+    <!-- ═══ VIDEOS ═══ -->
+    <div class="tab-content" id="tab-videos">
+      <div class="sec-title"><i class="fas fa-video"></i>Videos de Apoyo</div>
+      <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:22px;line-height:1.7">
+        <i class="fas fa-info-circle" style="color:var(--gold);margin-right:6px"></i>
+        Haz clic en cualquier video para abrirlo en una nueva pestaña. Los videos fueron seleccionados por tu profesor específicamente para este tema.
+      </p>
+      <div class="video-grid">
+
+        <a class="v-card" href="https://share.google/lINuhsnwK37Ci68QD" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 01</div>
+            <div class="v-card-title">Ondas y M.A.S. — Relación Fundamental</div>
+            <div class="v-card-desc">Comprende la conexión entre el Movimiento Armónico Simple y la generación de ondas mecánicas.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+        <a class="v-card" href="https://share.google/dLzroEUzPiuQ2aMBZ" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 02</div>
+            <div class="v-card-title">Tipos de Onda: Transversal y Longitudinal</div>
+            <div class="v-card-desc">Diferencias entre ondas transversales y longitudinales con ejemplos y representaciones visuales.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+        <a class="v-card" href="https://share.google/XTgyGNDXijhKMCGJw" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 03</div>
+            <div class="v-card-title">Reflexión y Refracción de Ondas</div>
+            <div class="v-card-desc">Ley de reflexión y Ley de Snell explicadas con ejemplos prácticos y diagramas de rayos.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+        <a class="v-card" href="https://share.google/ntm1Qp69hLyn7qm2T" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 04</div>
+            <div class="v-card-title">Interferencia y Difracción</div>
+            <div class="v-card-desc">Principio de superposición, interferencia constructiva y destructiva, experimento de Young y difracción.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+        <a class="v-card" href="https://share.google/pTjBxBWZpYPfTTmt6" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 05</div>
+            <div class="v-card-title">Polarización de la Luz Explicada</div>
+            <div class="v-card-desc">Concepto de polarización, Ley de Malus y aplicaciones en filtros, pantallas y fotografía.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+        <a class="v-card" href="https://share.google/pzJLj2jwu7gjQPdgP" target="_blank" rel="noopener">
+          <div class="v-card-icon"><i class="fas fa-play-circle"></i></div>
+          <div class="v-card-body">
+            <div class="v-card-num">VIDEO 06</div>
+            <div class="v-card-title">Ley de Snell — Refracción Paso a Paso</div>
+            <div class="v-card-desc">Resolución detallada de problemas de refracción usando la Ley de Snell con índices de refracción.</div>
+            <div class="v-card-tag"><i class="fas fa-external-link-alt"></i> Abrir video</div>
+          </div>
+        </a>
+
+      </div>
+    </div><!-- /tab-videos -->
+
+    <!-- ═══ PROBLEMAS ═══ -->
+    <div class="tab-content" id="tab-problemas">
+      <div class="sec-title"><i class="fas fa-calculator"></i>Problemas Resueltos (10)</div>
+
+      <!-- ── P1 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 01</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Una onda en una cuerda tiene una frecuencia de <strong>250 Hz</strong> y una longitud de onda de <strong>0.8 m</strong>. Calcula: a) la rapidez de propagación y b) el período.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">f = 250 Hz</span></td><td>\(v = \lambda \cdot f\)</td></tr>
+              <tr><td><span class="dv">λ = 0.8 m</span></td><td>\(T = \dfrac{1}{f}\)</td></tr>
+              <tr><td>v = ? ; T = ?</td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ v = 0.8\,\text{m} \times 250\,\text{Hz} = 200\,\text{m/s} \]</div>
+            <div class="formula-box">\[ T = \frac{1}{250} = 0.004\,\text{s} = 4\,\text{ms} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuestas</div><div class="res-val">a) v = 200 m/s &nbsp;|&nbsp; b) T = 4 ms</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P2 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 02</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Una onda sísmica tiene un período de <strong>0.05 s</strong> y viaja a <strong>4000 m/s</strong>. Determina su longitud de onda y frecuencia.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">T = 0.05 s</span></td><td>\(f = \dfrac{1}{T}\)</td></tr>
+              <tr><td><span class="dv">v = 4000 m/s</span></td><td>\(\lambda = \dfrac{v}{f}\)</td></tr>
+              <tr><td>f = ? ; λ = ?</td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ f = \frac{1}{0.05} = 20\,\text{Hz} \]</div>
+            <div class="formula-box">\[ \lambda = \frac{4000}{20} = 200\,\text{m} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuestas</div><div class="res-val">f = 20 Hz &nbsp;|&nbsp; λ = 200 m</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P3 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 03</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Un rayo de luz pasa del agua (n₁ = 1.33) al vidrio (n₂ = 1.50) con ángulo de incidencia de <strong>45°</strong>. ¿Cuál es el ángulo de refracción?</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">n₁ = 1.33</span></td><td rowspan="3">\(n_1\sin\theta_1 = n_2\sin\theta_2\)</td></tr>
+              <tr><td><span class="dv">n₂ = 1.50</span></td></tr>
+              <tr><td><span class="dv">θ₁ = 45°</span></td></tr>
+              <tr><td>θ₂ = ?</td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ \sin\theta_2 = \frac{1.33 \times \sin 45°}{1.50} = \frac{1.33 \times 0.7071}{1.50} = \frac{0.9404}{1.50} = 0.6270 \]</div>
+            <div class="formula-box">\[ \theta_2 = \arcsin(0.6270) \approx 38.9° \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">θ₂ ≈ 38.9°</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P4 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 04</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">La intensidad de una onda polarizada es <strong>120 W/m²</strong>. Pasa por un polarizador formando un ángulo de <strong>30°</strong> con el eje de polarización. ¿Cuál es la intensidad resultante? (Ley de Malus)</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">I₀ = 120 W/m²</span></td><td rowspan="2">\(I = I_0 \cos^2\theta\)</td></tr>
+              <tr><td><span class="dv">θ = 30°</span></td></tr>
+              <tr><td>I = ?</td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ I = 120 \times \cos^2(30°) = 120 \times (0.866)^2 = 120 \times 0.75 = 90\,\text{W/m}^2 \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">I = 90 W/m²</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P5 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 05</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Una onda de radio viaja en el vacío a <strong>3×10⁸ m/s</strong> con una frecuencia de <strong>90 MHz</strong>. Calcula su longitud de onda.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">v = 3×10⁸ m/s</span></td><td rowspan="2">\(\lambda = \dfrac{v}{f}\)</td></tr>
+              <tr><td><span class="dv">f = 90 MHz = 9×10⁷ Hz</span></td></tr>
+              <tr><td>λ = ?</td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ \lambda = \frac{3\times10^8}{9\times10^7} = \frac{300}{90} = 3.33\,\text{m} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">λ ≈ 3.33 m</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P6 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 06</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Dos fuentes coherentes emiten ondas con la misma longitud de onda <strong>λ = 2 m</strong>. Un punto P está a <strong>5 m</strong> de una fuente y a <strong>8 m</strong> de la otra. ¿El punto P experimenta interferencia constructiva o destructiva?</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">d₁ = 5 m</span></td><td>\(\Delta d = |d_2 - d_1|\)</td></tr>
+              <tr><td><span class="dv">d₂ = 8 m</span></td><td>Constructiva: Δd = nλ</td></tr>
+              <tr><td><span class="dv">λ = 2 m</span></td><td>Destructiva: Δd = (n+½)λ</td></tr>
+            </table>
+            <div class="formula-box">\[ \Delta d = |8 - 5| = 3\,\text{m} \]</div>
+            <div class="formula-box">\[ \frac{\Delta d}{\lambda} = \frac{3}{2} = 1.5 = \left(1 + \frac{1}{2}\right)\lambda \Rightarrow \text{Destructiva} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">Interferencia DESTRUCTIVA (Δd = 1.5λ)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P7 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 07</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Un rayo de luz incide desde el aire (n=1) sobre agua (n=1.33) con θ₁ = <strong>60°</strong>. Calcula el ángulo de refracción.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">n₁ = 1.00</span></td><td rowspan="3">\(n_1\sin\theta_1 = n_2\sin\theta_2\)</td></tr>
+              <tr><td><span class="dv">n₂ = 1.33</span></td></tr>
+              <tr><td><span class="dv">θ₁ = 60°</span></td></tr>
+            </table>
+            <div class="formula-box">\[ \sin\theta_2 = \frac{1.00 \times \sin 60°}{1.33} = \frac{0.866}{1.33} = 0.651 \]</div>
+            <div class="formula-box">\[ \theta_2 = \arcsin(0.651) \approx 40.6° \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">θ₂ ≈ 40.6°</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P8 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 08</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Una onda tiene amplitud <strong>A = 0.3 m</strong>, frecuencia angular <strong>ω = 40π rad/s</strong> y número de onda <strong>k = 2π rad/m</strong>. Escribe su ecuación y calcula la rapidez de propagación.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">A = 0.3 m</span></td><td>\(y(x,t) = A\sin(kx - \omega t)\)</td></tr>
+              <tr><td><span class="dv">ω = 40π rad/s</span></td><td>\(v = \dfrac{\omega}{k}\)</td></tr>
+              <tr><td><span class="dv">k = 2π rad/m</span></td><td></td></tr>
+            </table>
+            <div class="formula-box">\[ y(x,t) = 0.3\sin(2\pi x - 40\pi t)\,\text{m} \]</div>
+            <div class="formula-box">\[ v = \frac{\omega}{k} = \frac{40\pi}{2\pi} = 20\,\text{m/s} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuestas</div><div class="res-val">y = 0.3 sin(2πx − 40πt) m &nbsp;|&nbsp; v = 20 m/s</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P9 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 09</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">En el experimento de doble rendija de Young, las rendijas están separadas <strong>d = 0.5 mm</strong>, la pantalla está a <strong>L = 2 m</strong> y la longitud de onda es <strong>λ = 600 nm</strong>. Calcula la separación entre franjas brillantes.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">d = 0.5×10⁻³ m</span></td><td rowspan="3">\(\Delta y = \dfrac{\lambda L}{d}\)</td></tr>
+              <tr><td><span class="dv">L = 2 m</span></td></tr>
+              <tr><td><span class="dv">λ = 600×10⁻⁹ m</span></td></tr>
+            </table>
+            <div class="formula-box">\[ \Delta y = \frac{600\times10^{-9} \times 2}{0.5\times10^{-3}} = \frac{1.2\times10^{-6}}{5\times10^{-4}} = 2.4\times10^{-3}\,\text{m} = 2.4\,\text{mm} \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">Δy = 2.4 mm</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── P10 ── -->
+      <div class="prob-card">
+        <div class="prob-hdr"><span class="prob-num">PROBLEMA 10</span><span class="badge b-solved">✔ Resuelto</span></div>
+        <div class="prob-body">
+          <p class="prob-stmt">Calcula el ángulo de incidencia total interna (ángulo crítico) para la interfaz vidrio (n=1.5) – aire (n=1). Por debajo de este ángulo hay reflexión total.</p>
+          <button class="btn-rev" onclick="togSol(this)"><i class="fas fa-eye" style="margin-right:5px"></i>Ver solución</button>
+          <div class="sol-content">
+            <table class="sol-table"><tr><th>Datos</th><th>Fórmulas</th></tr>
+              <tr><td><span class="dv">n₁ = 1.5 (vidrio)</span></td><td rowspan="2">\(\sin\theta_c = \dfrac{n_2}{n_1}\)</td></tr>
+              <tr><td><span class="dv">n₂ = 1.0 (aire)</span></td></tr>
+            </table>
+            <div class="formula-box">\[ \sin\theta_c = \frac{1.0}{1.5} = 0.6\overline{6} \]</div>
+            <div class="formula-box">\[ \theta_c = \arcsin(0.667) \approx 41.8° \]</div>
+            <div class="res-box"><div class="res-lbl">Respuesta</div><div class="res-val">θ_c ≈ 41.8° (reflexión total interna)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ PROPUESTOS ═══ -->
+      <div class="prop-sec">
+        <h3><i class="fas fa-pencil-alt" style="margin-right:8px"></i>Ejercicios Propuestos (5)</h3>
+
+        <div class="prop-item">
+          <div class="prop-num">PROPUESTO 01</div>
+          <p class="prop-txt">Una onda electromagnética tiene longitud de onda de <strong>450 nm</strong> (luz azul). Si viaja en el vacío a 3×10⁸ m/s, calcula su frecuencia y período.</p>
+          <button class="btn-ans" onclick="togAns(this)">Ver respuesta</button>
+          <div class="prop-ans">f = 6.67×10¹⁴ Hz &nbsp;|&nbsp; T = 1.5×10⁻¹⁵ s</div>
+        </div>
+
+        <div class="prop-item">
+          <div class="prop-num">PROPUESTO 02</div>
+          <p class="prop-txt">Un rayo de luz pasa del vidrio (n=1.6) al aire (n=1.0) con ángulo de incidencia de <strong>25°</strong>. ¿Cuál es el ángulo de refracción? ¿Ocurre reflexión total?</p>
+          <button class="btn-ans" onclick="togAns(this)">Ver respuesta</button>
+          <div class="prop-ans">θ₂ ≈ 42.6° — No hay reflexión total (θ_c ≈ 38.7°, y 25° &lt; θ_c)</div>
+        </div>
+
+        <div class="prop-item">
+          <div class="prop-num">PROPUESTO 03</div>
+          <p class="prop-txt">La intensidad de una onda polarizada es <strong>200 W/m²</strong>. Pasa por un polarizador con ángulo de <strong>60°</strong>. ¿Cuál es la intensidad transmitida?</p>
+          <button class="btn-ans" onclick="togAns(this)">Ver respuesta</button>
+          <div class="prop-ans">I = 50 W/m²</div>
+        </div>
+
+        <div class="prop-item">
+          <div class="prop-num">PROPUESTO 04</div>
+          <p class="prop-txt">En Young, las rendijas están a <strong>0.2 mm</strong>, la pantalla a <strong>1.5 m</strong>. La separación entre franjas es de <strong>4.5 mm</strong>. ¿Cuál es la longitud de onda usada?</p>
+          <button class="btn-ans" onclick="togAns(this)">Ver respuesta</button>
+          <div class="prop-ans">λ = 600 nm</div>
+        </div>
+
+        <div class="prop-item">
+          <div class="prop-num">PROPUESTO 05</div>
+          <p class="prop-txt">Una onda tiene ecuación <strong>y = 0.5 sin(3πx − 12πt)</strong> metros. Determina: amplitud, longitud de onda, frecuencia, período y rapidez de propagación.</p>
+          <button class="btn-ans" onclick="togAns(this)">Ver respuesta</button>
+          <div class="prop-ans">A=0.5 m | λ=0.667 m | f=6 Hz | T=0.167 s | v=4 m/s</div>
+        </div>
+      </div>
+    </div><!-- /tab-problemas -->
+
+    <!-- ═══ CUESTIONARIO ═══ -->
+    <div class="tab-content" id="tab-quiz"></div>
+
+  </div><!-- /content-sec -->
+</div><!-- /page-main -->
+
+<!-- FOOTER -->
+<footer style="text-align:center;padding:20px;font-size:11px;color:#333;border-top:1px solid #1E1E28;margin-top:10px">
+  CECyT 2 Miguel Bernard — Instituto Politécnico Nacional © 2025 &nbsp;·&nbsp; Física General — Unidad 2.1: Movimiento Ondulatorio
+</footer>
+</div><!-- /main -->
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<script>
+/* ── DATA: 50 preguntas ── */
+const QUIZ = [
+  // BLOQUE 1: M.A.S. y definiciones (1-10)
+  {q:'¿Qué magnitud se transporta en una onda sin que se transporte materia?',opts:['Masa','Energía','Temperatura','Carga eléctrica'],ans:1},
+  {q:'¿Qué es el movimiento ondulatorio?',opts:['Transporte de materia de un punto a otro','Propagación de una perturbación que transfiere energía','Movimiento rectilíneo uniforme de partículas','Oscilación de partículas sin propagación'],ans:1},
+  {q:'¿Cuál es la ecuación correcta para la rapidez de una onda?',opts:['v = f / λ','v = λ × T','v = λ × f','v = A × f'],ans:2},
+  {q:'El período (T) y la frecuencia (f) de una onda son:',opts:['Iguales','Inversamente proporcionales','Directamente proporcionales','Independientes entre sí'],ans:1},
+  {q:'Si T = 0.004 s, ¿cuál es la frecuencia?',opts:['4 Hz','250 Hz','0.004 Hz','400 Hz'],ans:1},
+  {q:'Una onda de f = 500 Hz y λ = 0.6 m, ¿cuál es su rapidez?',opts:['300 m/s','500 m/s','0.6 m/s','833 m/s'],ans:0},
+  {q:'¿Cómo se relaciona el movimiento ondulatorio con el M.A.S.?',opts:['No tienen relación','Las partículas del medio realizan M.A.S. al paso de la onda','El M.A.S. solo ocurre en ondas electromagnéticas','Las ondas solo se propagan sin oscilar'],ans:1},
+  {q:'La longitud de onda (λ) es:',opts:['El tiempo en que oscila una partícula','La distancia entre dos puntos consecutivos en fase','La amplitud máxima de la onda','La energía por unidad de tiempo'],ans:1},
+  {q:'En la ecuación y = A sin(kx − ωt), la variable "k" representa:',opts:['Frecuencia angular','Número de onda (k = 2π/λ)','Período','Amplitud'],ans:1},
+  {q:'Si ω = 100π rad/s y k = 5π rad/m, ¿cuál es la rapidez de propagación?',opts:['500 m/s','20 m/s','100 m/s','5 m/s'],ans:1},
+
+  // BLOQUE 2: Clasificación (11-18)
+  {q:'En una onda transversal, la perturbación es:',opts:['Paralela a la propagación','Perpendicular a la propagación','Circular respecto al frente de onda','En cualquier dirección'],ans:1},
+  {q:'En una onda longitudinal, la perturbación es:',opts:['Perpendicular a la propagación','Paralela a la propagación','Siempre vertical','Aleatoria'],ans:1},
+  {q:'¿Cuál es un ejemplo de onda mecánica?',opts:['Luz visible','Ondas de radio','Rayos X','Olas del mar'],ans:3},
+  {q:'¿Cuál es un ejemplo de onda electromagnética?',opts:['Sonido','Ola del océano','Microondas','Onda sísmica'],ans:2},
+  {q:'Las ondas mecánicas:',opts:['Viajan en el vacío a 3×10⁸ m/s','Requieren un medio material para propagarse','Son siempre transversales','No pueden refractarse'],ans:1},
+  {q:'Las ondas electromagnéticas en el vacío viajan a:',opts:['340 m/s','1500 m/s','3×10⁸ m/s','3×10⁶ m/s'],ans:2},
+  {q:'El sonido es una onda:',opts:['Transversal y electromagnética','Longitudinal y mecánica','Transversal y mecánica','Longitudinal y electromagnética'],ans:1},
+  {q:'¿Puede el sonido propagarse en el vacío?',opts:['Sí, a 340 m/s','Sí, a 3×10⁸ m/s','No, porque es una onda mecánica','Solo a bajas frecuencias'],ans:2},
+
+  // BLOQUE 3: Reflexión (19-23)
+  {q:'¿Qué establece la Ley de Reflexión?',opts:['El ángulo de incidencia es doble del ángulo de reflexión','El ángulo de incidencia es igual al de refracción','El ángulo de incidencia es igual al ángulo de reflexión','La onda no cambia de velocidad al reflejarse'],ans:2},
+  {q:'Si una onda incide con θ = 35° sobre una superficie reflectante, ¿cuál es el ángulo de reflexión?',opts:['70°','17.5°','55°','35°'],ans:3},
+  {q:'¿Cómo se miden los ángulos de incidencia y reflexión?',opts:['Respecto a la superficie','Respecto a la normal a la superficie','Respecto al frente de onda','Respecto al rayo refractado'],ans:1},
+  {q:'¿En cuál de estos casos se produce un eco?',opts:['Refracción del sonido','Interferencia constructiva','Reflexión del sonido en una pared','Difracción en una rendija'],ans:2},
+  {q:'La reflexión total interna ocurre cuando:',opts:['La luz pasa de un medio menos denso a uno más denso','El ángulo de incidencia es mayor que el ángulo crítico en el paso a un medio menos denso','Siempre que hay cambio de medio','Cuando la frecuencia es muy alta'],ans:1},
+
+  // BLOQUE 4: Difracción (24-28)
+  {q:'¿Qué es la difracción?',opts:['El rebote de una onda en una superficie','El cambio de velocidad al cambiar de medio','El doblez de una onda al pasar por una abertura o borde','La superposición de dos ondas'],ans:2},
+  {q:'La difracción es más notable cuando:',opts:['λ es mucho menor que el obstáculo','La onda es electromagnética','λ es comparable o mayor que el tamaño del obstáculo','La onda viaja en el vacío'],ans:2},
+  {q:'¿Qué tipo de ondas NO pueden difractarse?',opts:['Mecánicas','Electromagnéticas','Las ondas perfectamente rectas sin obstáculos','Ninguna; todas pueden difractarse'],ans:3},
+  {q:'La condición para la primera anulación en difracción por rendija simple es:',opts:['sin θ = λ/2a','sin θ = λ/a','sin θ = 2λ/a','cos θ = λ/a'],ans:1},
+  {q:'¿Cuál es una aplicación práctica de la difracción?',opts:['Espejos retrovisores','Rayos X en cristales para estudiar su estructura','Lentes de aumento','Prismas ópticos'],ans:1},
+
+  // BLOQUE 5: Refracción y Snell (29-34)
+  {q:'¿Qué es la refracción?',opts:['Regreso de la onda al mismo medio','Cambio de dirección de una onda al pasar de un medio a otro','Superposición de ondas','Vibración restringida a un plano'],ans:1},
+  {q:'La Ley de Snell es:',opts:['n₁cosθ₁ = n₂cosθ₂','n₁sinθ₁ = n₂sinθ₂','sinθ₁/sinθ₂ = n₁/n₂ × n₁','n₁+n₂ = sinθ₁+sinθ₂'],ans:1},
+  {q:'El índice de refracción n = c/v indica que:',opts:['A mayor n, mayor velocidad de la luz en ese medio','A mayor n, menor velocidad de la luz en ese medio','n no afecta la velocidad','n solo aplica para el vacío'],ans:1},
+  {q:'Si n₁ = 1 (aire) y n₂ = 1.5 (vidrio), y θ₁ = 30°, ¿cuál es sinθ₂?',opts:['0.750','0.333','0.500','0.289'],ans:1},
+  {q:'Cuando la luz pasa de agua (n=1.33) al aire (n=1), ¿qué ocurre con el rayo?',opts:['Se acerca a la normal','Se aleja de la normal','No cambia de dirección','Se refleja completamente siempre'],ans:1},
+  {q:'La fibra óptica funciona gracias a:',opts:['Difracción','Interferencia','Reflexión total interna','Polarización'],ans:2},
+
+  // BLOQUE 6: Interferencia (35-40)
+  {q:'¿Qué principio rige la interferencia?',opts:['Principio de incertidumbre','Principio de superposición','Principio de Fermat','Principio de Huygens'],ans:1},
+  {q:'La interferencia constructiva ocurre cuando la diferencia de camino es:',opts:['(n + ½)λ','nλ, donde n es entero','λ/2','Cualquier valor'],ans:1},
+  {q:'La interferencia destructiva ocurre cuando la diferencia de camino es:',opts:['nλ','(n + ½)λ','2λ','λ/4'],ans:1},
+  {q:'En el experimento de Young, si d₁ = 3λ y d₂ = 4λ, hay:',opts:['Interferencia constructiva (Δd = λ)','Interferencia destructiva (Δd = λ)','Interferencia constructiva (Δd = λ) — correcto','Difracción'],ans:0},
+  {q:'La fórmula para la separación de franjas en Young es:',opts:['Δy = dL/λ','Δy = λL/d','Δy = λ/dL','Δy = d/λL'],ans:1},
+  {q:'¿Cuál es una aplicación de la interferencia destructiva?',opts:['Espejos retrovisores','Auriculares con cancelación activa de ruido','Prismas','Cámaras fotográficas'],ans:1},
+
+  // BLOQUE 7: Polarización (41-46)
+  {q:'¿En qué tipo de ondas puede ocurrir la polarización?',opts:['Solo mecánicas','Solo electromagnéticas','Solo transversales','Solo longitudinales'],ans:2},
+  {q:'¿Por qué el sonido NO puede polarizarse?',opts:['Porque es muy lento','Porque es una onda longitudinal','Porque tiene alta frecuencia','Porque requiere vacío'],ans:1},
+  {q:'La Ley de Malus establece que I =',opts:['I₀ sinθ','I₀ cos²θ','I₀/θ','I₀ cosθ'],ans:1},
+  {q:'Si I₀ = 100 W/m² y θ = 90°, la intensidad transmitida es:',opts:['100 W/m²','50 W/m²','0 W/m²','70.7 W/m²'],ans:2},
+  {q:'Las gafas de sol polarizadas funcionan reduciendo:',opts:['Frecuencias altas','Luz reflejada horizontalmente (luz polarizada)','Temperatura','Difracción'],ans:1},
+  {q:'Si la luz natural (no polarizada) pasa por un polarizador ideal, ¿qué fracción de la intensidad pasa?',opts:['I₀','I₀/4','I₀/2','I₀/3'],ans:2},
+
+  // BLOQUE 8: Cálculos mixtos (47-50)
+  {q:'Una onda tiene T = 0.02 s y v = 340 m/s. ¿Cuál es su longitud de onda?',opts:['17000 m','6.8 m','170 m','0.34 m'],ans:1},
+  {q:'Para la Ley de Snell, si n₁ = 1.33, θ₁ = 45°, n₂ = 1.0, ¿el rayo:',opts:['Se acerca a la normal','Se aleja de la normal','No cambia','Se apaga'],ans:1},
+  {q:'Dos ondas de amplitudes A₁ = 3 m y A₂ = 3 m interfieren constructivamente. La amplitud resultante es:',opts:['3 m','1.5 m','6 m','0 m'],ans:2},
+  {q:'La frecuencia angular ω de una onda con f = 50 Hz es:',opts:['50 rad/s','100π rad/s','25π rad/s','50π rad/s'],ans:1},
+];
+
+let studentName = '';
+let quizRendered = false;
+let quizProgress = 0;
+
+/* ── START ── */
+function startApp() {
+  const name   = document.getElementById('iname').value.trim();
+  const boleta = document.getElementById('iboleta').value.trim();
+  const group  = document.getElementById('igroup').value.trim();
+
+  let ok = true;
+
+  // validate name
+  if (!name) {
+    document.getElementById('iname').classList.add('input-err');
+    document.getElementById('err-name').classList.add('show');
+    ok = false;
+  } else {
+    document.getElementById('iname').classList.remove('input-err');
+    document.getElementById('err-name').classList.remove('show');
+  }
+
+  // validate boleta
+  if (!boleta) {
+    document.getElementById('iboleta').classList.add('input-err');
+    document.getElementById('err-boleta').classList.add('show');
+    ok = false;
+  } else {
+    document.getElementById('iboleta').classList.remove('input-err');
+    document.getElementById('err-boleta').classList.remove('show');
+  }
+
+  // validate group
+  if (!group) {
+    document.getElementById('igroup').classList.add('input-err');
+    document.getElementById('err-group').classList.add('show');
+    ok = false;
+  } else {
+    document.getElementById('igroup').classList.remove('input-err');
+    document.getElementById('err-group').classList.remove('show');
+  }
+
+  if (!ok) return;
+
+  studentName = name;
+  document.getElementById('greet-name').textContent = `${name} | Boleta: ${boleta} | Grupo: ${group}`;
+  document.getElementById('greeting-bar').style.display = 'block';
+  showPage('main', document.getElementById('nav-teoria'));
+  switchTab('teoria');
+}
+document.getElementById('iname').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('iboleta').focus(); });
+document.getElementById('iboleta').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('igroup').focus(); });
+document.getElementById('igroup').addEventListener('keydown', e => { if(e.key==='Enter') startApp(); });
+
+/* ── PAGES ── */
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  if (window.MathJax) setTimeout(()=>MathJax.typeset(),100);
+  if (window.innerWidth <= 820) document.getElementById('sidebar').classList.remove('open');
+}
+
+/* ── TABS ── */
+function switchTab(id, btnEl) {
+  document.querySelectorAll('#page-main .tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const tbtn = btnEl || document.getElementById('tbtn-'+id);
+  if (tbtn) tbtn.classList.add('active');
+  if (id==='quiz' && !quizRendered) { renderQuiz(); quizRendered=true; }
+  if (window.MathJax) setTimeout(()=>MathJax.typeset(),100);
+  updatePct(25);
+}
+
+/* ── RENDER QUIZ ── */
+function renderQuiz() {
+  const wrap = document.getElementById('tab-quiz');
+  let html = `<div class="quiz-wrap">
+    <div id="quiz-form">
+      <div class="quiz-top">
+        <div class="quiz-ttl"><i class="fas fa-clipboard-check" style="margin-right:8px"></i>Cuestionario — Movimiento Ondulatorio</div>
+        <div class="quiz-sub">50 preguntas · Calificación del 1 al 10 · Retroalimentación inmediata</div>
+      </div>
+      <div class="quiz-prog-wrap">
+        <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="qpfill" style="width:0%"></div></div>
+        <div class="quiz-prog-lbl"><span id="qpnum">0</span> / 50</div>
+      </div>`;
+  QUIZ.forEach((item,i) => {
+    html += `<div class="q-block" id="qb${i}">
+      <div class="q-txt"><span class="q-n">${i+1}.</span>${item.q}</div>`;
+    item.opts.forEach((opt,j) => {
+      html += `<label class="q-opt" id="qo${i}_${j}">
+        <input type="radio" name="q${i}" value="${j}" onchange="onPickQ(${i})"> ${opt}
+      </label>`;
+    });
+    html += `<div class="q-fb" id="qfb${i}"></div></div>`;
+  });
+  html += `<button class="btn-quiz" onclick="submitQuiz()"><i class="fas fa-check-circle" style="margin-right:7px"></i>Enviar y calificar</button>
+    </div>
+    <div class="score-display" id="score-box">
+      <div class="score-name" id="sname"></div>
+      <div class="score-lbl">Calificación obtenida</div>
+      <div class="score-num" id="sval">—</div>
+      <div class="score-detail" id="sdetail"></div>
+      <button class="btn-quiz" style="margin-top:20px" onclick="retryQuiz()"><i class="fas fa-redo" style="margin-right:7px"></i>Reintentar cuestionario</button>
+    </div>
+  </div>`;
+  wrap.innerHTML = html;
+}
+
+let answered = new Array(50).fill(false);
+function onPickQ(i) {
+  if (!answered[i]) {
+    answered[i] = true;
+    quizProgress = answered.filter(Boolean).length;
+    document.getElementById('qpfill').style.width = (quizProgress/50*100)+'%';
+    document.getElementById('qpnum').textContent = quizProgress;
+  }
+}
+
+function submitQuiz() {
+  let correct = 0;
+  QUIZ.forEach((item,i) => {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`qfb${i}`);
+    for(let j=0;j<item.opts.length;j++){
+      document.getElementById(`qo${i}_${j}`).classList.remove('correct','wrong');
+    }
+    if (sel) {
+      const v = parseInt(sel.value);
+      if (v === item.ans) {
+        correct++;
+        document.getElementById(`qo${i}_${v}`).classList.add('correct');
+        fb.className='q-fb correct'; fb.textContent='✔ Correcto';
+      } else {
+        document.getElementById(`qo${i}_${v}`).classList.add('wrong');
+        document.getElementById(`qo${i}_${item.ans}`).classList.add('correct');
+        fb.className='q-fb wrong'; fb.textContent=`✖ Incorrecto. Correcta: "${item.opts[item.ans]}"`;
+      }
+    } else {
+      document.getElementById(`qo${i}_${item.ans}`).classList.add('correct');
+      fb.className='q-fb wrong'; fb.textContent=`Sin respuesta. Correcta: "${item.opts[item.ans]}"`;
+    }
+  });
+  const grade = Math.max(1, Math.round(correct / 5));
+  const msgs = ['','Repasa todo el tema','Estudia más','Sigue practicando','Casi a la mitad','Buen esfuerzo','Bien','Muy bien','Excelente','¡Muy excelente!','¡Perfecto! 🏆'];
+  document.getElementById('sname').textContent = studentName || 'Estudiante';
+  document.getElementById('sval').textContent = grade;
+  document.getElementById('sdetail').textContent = `${correct}/50 correctas — ${msgs[grade]}`;
+  document.getElementById('quiz-form').style.display='none';
+  document.getElementById('score-box').style.display='block';
+  updatePct(100);
+  if(window.MathJax) MathJax.typeset();
+}
+
+function retryQuiz() {
+  quizRendered = false; answered = new Array(50).fill(false); quizProgress=0;
+  renderQuiz(); quizRendered=true;
+  document.getElementById('quiz-form').style.display='block';
+  document.getElementById('score-box').style.display='none';
+}
+
+/* ── HELPERS ── */
+function togSol(btn) {
+  const s = btn.nextElementSibling;
+  s.classList.toggle('vis');
+  btn.innerHTML = s.classList.contains('vis')
+    ? '<i class="fas fa-eye-slash" style="margin-right:5px"></i>Ocultar solución'
+    : '<i class="fas fa-eye" style="margin-right:5px"></i>Ver solución';
+  if(window.MathJax) setTimeout(()=>MathJax.typeset(),80);
+}
+function togAns(btn) {
+  const a = btn.nextElementSibling;
+  a.classList.toggle('vis');
+  btn.textContent = a.classList.contains('vis') ? 'Ocultar respuesta' : 'Ver respuesta';
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+function updatePct(val) {
+  const cur = parseInt(document.getElementById('pct').textContent)||0;
+  const next = Math.max(cur, val);
+  document.getElementById('pct').textContent = next+'%';
+  document.getElementById('pfill').style.width = next+'%';
+}
+</script>
+</body>
+</html>
